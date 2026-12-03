@@ -1,0 +1,18 @@
+name: Scheduled task
+
+on:
+  schedule:
+    - cron: "0 8 * * *"
+      timezone: "Africa/Johannesburg"
+  workflow_dispatch:
+
+jobs:
+  scheduled-task:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Run scheduled task
+        run: echo "Scheduled task ran successfully"
